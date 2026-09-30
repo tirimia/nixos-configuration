@@ -12,6 +12,7 @@ in
       modules = [
         (mkSystemPathModule inputs.self "/Users/tirimia/git/github.com/tirimia/nixos-configuration")
         inputs.home-manager.darwinModules.default
+        inputs.determinate.darwinModules.default
         inputs.self.modules.darwin.general
         inputs.self.modules.darwin.tirimiaUser
         { system.primaryUser = "tirimia"; }

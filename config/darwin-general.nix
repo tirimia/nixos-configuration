@@ -10,7 +10,9 @@
       system.stateVersion = 6;
       security.pam.services.sudo_local.touchIdAuth = true;
       system.defaults.dock.autohide = true;
-      nix.enable = false; # https://determinate.systems/posts/nix-darwin-updates/
+      # Let Determinate Nix own /etc/nix/nix.conf; this also forces nix.enable = false for us.
+      # https://docs.determinate.systems/guides/nix-darwin/
+      determinateNix.enable = true;
       nix.channel.enable = false;
       environment.etc."nix/registry.json".text = builtins.toJSON {
         version = 2;
@@ -30,10 +32,12 @@
         ];
       };
       nix.nixPath = [ "nixpkgs=flake:nixpkgs" ];
-      environment.etc."nix/nix.custom.conf".text = ''
-        nix-path = "nixpkgs=flake:nixpkgs"
-        trusted-users = tirimia
-      '';
+      # Declarative equivalent of the old hand-written /etc/nix/nix.custom.conf.
+      # Determinate Nix ignores nix.settings, so custom settings go here instead.
+      determinateNix.customSettings = {
+        trusted-users = [ "tirimia" ];
+        nix-path = "nixpkgs=flake:nixpkgs";
+      };
       fonts.packages = with pkgs; [
         iosevka-comfy.comfy-wide
         intel-one-mono

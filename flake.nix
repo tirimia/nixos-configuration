@@ -16,6 +16,7 @@
     import-tree.url = "github:vic/import-tree";
     darwin.url = "github:nix-darwin/nix-darwin";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
+    determinate.url = "github:DeterminateSystems/determinate";
     nix-linter.url = "github:NixOS/nixpkgs/4c3c80df545ec5cb26b5480979c3e3f93518cbe5";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     tree-sitter-astro = {
