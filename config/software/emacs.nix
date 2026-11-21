@@ -9,6 +9,7 @@
         inputs.self.modules.homeManager.emacs-typescript
         inputs.self.modules.homeManager.emacs-rust
         inputs.self.modules.homeManager.emacs-elixir
+        inputs.self.modules.homeManager.emacs-dhall
         inputs.self.modules.homeManager.emacs-go
         inputs.self.modules.homeManager.emacs-ocaml
         inputs.self.modules.homeManager.emacs-yaml

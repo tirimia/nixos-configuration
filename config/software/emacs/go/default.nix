@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+_: {
   flake.modules.homeManager.emacs-go =
     { pkgs, ... }:
     {

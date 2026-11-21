@@ -91,6 +91,8 @@
           export PKG_CONFIG_PATH=${pkgs.openssl.dev}/lib/pkgconfig # MANDATORY SO LIBSSL RUST SHIT COMPILES
           export OPENSSL_STATIC="0";
 
+          export PATH=~/.bun/bin:$PATH
+
           source ~/.config/zsh/powerlevel10k.zsh
           source ~/.ghcup/env
         '';

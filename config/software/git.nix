@@ -21,8 +21,11 @@
         ];
         settings = {
           core = {
+            # Git 2.55 can hide new untracked files from `git status` and Magit
+            # when fsmonitor drops events and the untracked cache stays valid.
+            # Fixed in Git 2.56.
             untrackedcache = true;
-            fsmonitor = true;
+            fsmonitor = false;
           };
           pull = {
             ff = "only";

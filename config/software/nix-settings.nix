@@ -14,6 +14,7 @@ let
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
+        nixfmt
         nixfmt-tree
         inputs.nix-linter.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nix-linter
         nixd
