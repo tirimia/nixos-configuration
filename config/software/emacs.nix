@@ -15,6 +15,7 @@
         inputs.self.modules.homeManager.emacs-yaml
         inputs.self.modules.homeManager.emacs-haskell
         inputs.self.modules.homeManager.emacs-nushell
+        inputs.self.modules.homeManager.emacs-roc
       ];
     };
 }
