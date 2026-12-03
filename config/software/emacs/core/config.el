@@ -101,6 +101,7 @@
   (setq evil-want-keybinding t
 	      evil-split-window-below t
 	      evil-vsplit-window-right t)
+  (evil-set-initial-state 'special-mode 'motion)
   (evil-mode 1)
   (defun evil-binary-split ()
     "Split the window in two."
@@ -129,7 +130,7 @@
   (setq evil-exchange-key "ge")
   (evil-exchange-install))
 (use-package evil-collection
-  :config (evil-collection-init '(calc org magit vterm)))
+  :config (evil-collection-init '(calc eldoc org magit vterm)))
 (use-package evil-textobj-tree-sitter
   :config
   ;; TODO: figure out how to do dsf to delete surrounding function, needs to somehow interract with surround
@@ -197,6 +198,12 @@
   :config (highlight-indentation-mode))
 (use-package package-lint)
 
+(use-package eldoc
+  :ensure nil
+  :bind (:map evil-normal-state-map
+	            ("K" . eldoc-doc-buffer)
+	            :map evil-visual-state-map
+	            ("K" . eldoc-box-help-at-point)))
 
 (use-package flymake
   :ensure nil
@@ -212,54 +219,14 @@
   ;; Allows flymake to do its magic
   (setq trusted-content '("~/git/")))
 
-(use-package eldoc-box
+(use-package flyover
+  :config (setq flyover-show-icon nil)
   :bind
-  (:map evil-normal-state-map
-	("K" . eldoc-box-help-at-point)
-	:map evil-visual-state-map
-	("K" . eldoc-box-help-at-point))
-  :config
-  (add-hook 'eldoc-box-buffer-setup-hook #'eldoc-box-prettify-ts-errors 0 t))
-
-(use-package posframe)
-
-(use-package flymake-diagnostic-at-point
-  :after posframe
-  :config
-  (defun flymake-diagnostic-at-point-get-diagnostic-text ()
-    "Overwriting since flymake--diag-text is deprecated."
-    (flymake-diagnostic-text (get-char-property (point) 'flymake-diagnostic)))
-  (defun tirimia/flymake-at-point ()
-    "Interactive wrapper around `flymake-diagnostic-at-point-maybe-display'."
-    (interactive) (flymake-diagnostic-at-point-maybe-display))
-  (defun tirimia/flymake-posframe-display (diagnostic-string)
-    "Display DIAGNOSTIC-STRING in a posframe."
-    (interactive)
-    (let ((dialog-name "flymake-diag"))
-      (posframe-show dialog-name
-                     :position (point)
-                     :internal-border-width 2
-                     :border-width 2
-                     :child-frame t
-                     :parent-frame (window-frame (selected-window))
-                     :string (propertize
-                              diagnostic-string
-                              'face (if-let ((type (get-char-property (point) 'flymake-diagnostic)))
-                                        (pcase (flymake--diag-type type)
-                                          (:error 'error)
-                                          (:warning 'warning)
-                                          (:note 'success)
-                                          (_ 'default))
-                                      'default)))
-      ;; Auto-hide on move
-      (unwind-protect
-          (push (read-event) unread-command-events)
-        (progn
-          (posframe-hide dialog-name)))))
-  (setq flymake-diagnostic-at-point-display-diagnostic-function #'tirimia/flymake-posframe-display)
-  :bind
-  (:map evil-normal-state-map
-        ("H" . tirimia/flymake-at-point)))
+  (:map
+   evil-normal-state-map
+   ("H" . flyover-toggle)
+   :map evil-visual-state-map
+   ("H" . flyover-toggle)))
 
 (use-package tempel
   :config
@@ -416,8 +383,6 @@
 
 (use-package magit
   :config (setq magit-status-show-untracked-files 'all))
-(use-package transient-posframe
-  :config (transient-posframe-mode))
 
 (use-package vterm
   :init (setq-default vterm-always-compile-module t)
@@ -439,11 +404,6 @@
 (use-package vertico
   :config
   (vertico-mode))
-(use-package vertico-posframe
-  :after vertico
-  :config
-  (setq vertico-posframe-poshandler #'posframe-poshandler-frame-center)
-  (vertico-posframe-mode 1))
 
 (use-package hotfuzz
   :config
