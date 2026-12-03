@@ -4,6 +4,7 @@
     { pkgs, ... }:
     {
       home.packages = [
+        pkgs._1password-cli
         pkgs.uv # TODO: move to an analysis module
         pkgs.protobuf
         pkgs.cue
