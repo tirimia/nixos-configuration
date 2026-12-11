@@ -259,3 +259,8 @@ ${1:Field} ${2:string} \`json:"${1:$(downcase yas-text)}"\`$0
 ========== rustic-mode
 ===== der
 #[derive($0)]
+========== roc-ts-mode
+===== main
+main! = |_| {
+	Ok({})
+}
