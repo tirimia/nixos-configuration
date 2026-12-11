@@ -219,14 +219,17 @@
   ;; Allows flymake to do its magic
   (setq trusted-content '("~/git/")))
 
-(use-package flyover
-  :config (setq flyover-show-icon nil)
+(use-package sideline-flymake
+  :hook (flymake-mode . sideline-mode)
+  :init
+  (setq sideline-flymake-display-mode 'point)
+  (setq sideline-backends-right '(sideline-flymake))
   :bind
   (:map
    evil-normal-state-map
-   ("H" . flyover-toggle)
+   ("H" . sideline-mode)
    :map evil-visual-state-map
-   ("H" . flyover-toggle)))
+   ("H" . sideline-mode)))
 
 (use-package tempel
   :config
