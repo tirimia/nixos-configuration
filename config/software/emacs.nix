@@ -16,6 +16,7 @@
         inputs.self.modules.homeManager.emacs-haskell
         inputs.self.modules.homeManager.emacs-nushell
         inputs.self.modules.homeManager.emacs-roc
+        inputs.self.modules.homeManager.emacs-moonbit
       ];
     };
 }

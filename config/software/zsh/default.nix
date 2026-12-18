@@ -92,6 +92,7 @@
           export OPENSSL_STATIC="0";
 
           export PATH=~/.bun/bin:$PATH
+          export PATH=~/.moon/bin:$PATH
 
           source ~/.config/zsh/powerlevel10k.zsh
           source ~/.ghcup/env
