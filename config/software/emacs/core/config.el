@@ -17,6 +17,10 @@
           (setq-default use-package-verbose nil
 			use-package-expand-minimally t)))
 (setq use-package-always-ensure t)
+(use-package blood-theme
+  :vc (:url "https://github.com/tirimia/blood-theme.el" :rev :newest)
+  :init (setq blood-theme-font-height 160)
+  :config (load-theme 'blood t))
 
 (defun tirimia/setup-ui-frame ()
   "Set UI and frame defaults."
@@ -28,10 +32,7 @@
   (window-divider-mode t)
   (setq window-divider-default-places t)
   (pixel-scroll-precision-mode 1)
-  (load-theme 'modus-vivendi)
-  (toggle-frame-maximized)
-  (add-to-list 'default-frame-alist
-               '(font . "Source Code Pro:pixelsize=16:weight=regular:slant=normal:width=normal:spacing=100:scalable=true")))
+  (toggle-frame-maximized))
 
 (defun tirimia/setup-editing-behavior ()
   "Set baseline editing defaults."
