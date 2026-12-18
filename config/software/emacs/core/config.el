@@ -382,8 +382,9 @@
   :commands (editorconfig-mode)
   :config (editorconfig-mode))
 
-(use-package direnv
-  :config (direnv-mode))
+(use-package envrc
+  :init (setq envrc-async 1)
+  :hook (after-init . envrc-global-mode))
 
 (use-package magit
   :config (setq magit-status-show-untracked-files 'all))
