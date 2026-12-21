@@ -444,11 +444,40 @@
   (require 'consult-xref)
   (setq consult-ripgrep-args "rg --null --line-buffered --color=never --max-columns=1000 --path-separator /   --smart-case --no-heading --with-filename --line-number --search-zip --hidden --glob=!.git/ --glob=!vendor/"
         xref-show-xrefs-function #'consult-xref
-        xref-show-definitions-function #'consult-xref))
+        xref-show-definitions-function #'consult-xref)
+  (defun tirimia/embark-kill-buffer ()
+    "Kill the highlighted buffer candidate without quitting the minibuffer."
+    (interactive)
+    (require 'embark)
+    (let ((embark-default-action-overrides '((buffer . kill-buffer))))
+      (when (eq (plist-get (car (embark--targets)) :type) 'buffer)
+        (embark-dwim))))
+  (defvar-keymap tirimia/consult-buffer-map
+    :doc "Keymap active during `consult-buffer'."
+    "C-k" #'tirimia/embark-kill-buffer)
+  (consult-customize
+   consult-buffer
+   consult-buffer-other-window
+   consult-buffer-other-frame
+   consult-buffer-other-tab
+   consult-project-buffer
+   :keymap tirimia/consult-buffer-map))
 (use-package consult-projectile
   :after consult
   :config
   (setq consult-buffer-sources '(consult-source-buffer consult-projectile--source-projectile-file consult-projectile--source-projectile-project)))
+
+(use-package embark
+  :bind ("C-." . embark-act)
+  :config
+  (setf (alist-get 'kill-buffer embark-pre-action-hooks)
+        (remq 'embark--confirm (alist-get 'kill-buffer embark-pre-action-hooks)))
+  (setq embark-quit-after-action '((kill-buffer . nil) (t . t))))
+
+(use-package embark-consult
+  :after (embark consult)
+  :config
+  (add-hook 'embark-collect-mode-hook #'consult-preview-at-point-mode))
 
 (use-package mini-echo
   :config
